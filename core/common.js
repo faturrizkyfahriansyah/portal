@@ -45,6 +45,14 @@ function hideLoading() {
 function showToast_(message, isSuccess) {
   const toast = document.getElementById('errorToast');
   if (!toast) return;
+  if (!isSuccess) {
+    // (36) Pesan teknis tidak pernah sampai ke pengguna, walau lapisan Kamus belum selesai dimuat. Pesan berbahasa biasa dibiarkan.
+    try {
+      if (/typeerror|referenceerror|syntaxerror|is not defined|is not a function|cannot read prop|unexpected token|json\.parse|failed to fetch|networkerror|aksi (api )?tidak dikenali|unknown[_ ]action|exceeded maximum execution/i.test(String(message))) {
+        message = (window.Kamus33 && window.Kamus33.pesan) ? window.Kamus33.pesan(message) : 'Ada kendala di aplikasi. Muat ulang halaman; bila masih terjadi, hubungi Admin.';
+      }
+    } catch (e) { /* abaikan */ }
+  }
   toast.textContent = message;
   toast.classList.toggle('toast-success', !!isSuccess);
   toast.classList.remove('is-hidden');
@@ -273,3 +281,16 @@ if ('serviceWorker' in navigator) {
     });
   });
 }
+
+// ------------------------------------------------------------
+// 33 (2 Des 2026): lapisan tampilan (HP tanpa zoom otomatis, tabel->kartu, kamus istilah) + pemeriksa pembaruan.
+// Aditif: satu berkas (tampilan33.js) memasang CSS-nya dan memuat pembaruan33.js. Gagal memuat = halaman tetap normal.
+// ------------------------------------------------------------
+(function () {
+  try {
+    if (window.Kamus33 || document.querySelector('script[src*="core/tampilan33.js"]')) return;
+    var s = document.querySelector('script[src*="core/common.js"]'); if (!s) return;
+    var dasar = new URL(s.getAttribute('src'), location.href).href.replace(/common\.js.*$/, '');
+    var t = document.createElement('script'); t.src = dasar + 'tampilan33.js'; t.async = true; document.head.appendChild(t);
+  } catch (e) { /* abaikan */ }
+})();

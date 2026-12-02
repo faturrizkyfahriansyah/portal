@@ -78,6 +78,30 @@ function formatTanggalWaktuIndoShell(isoString) {
   return `${d.getDate()} ${namaBulan[d.getMonth()]} ${d.getFullYear()}, ${p2(d.getHours())}:${p2(d.getMinutes())}`;
 }
 
+
+/* 35 (2 Des 2026): pengelompokan daftar menurut waktu: Hari ini / Kemarin / 7 hari terakhir / Lebih lama. Memakai tanggal perangkat. */
+function kelompokWaktu35(iso, sekarang) {
+  const d = new Date(iso);
+  if (!iso || isNaN(d.getTime())) return { kunci: 'tak-diketahui', label: 'Tanggal tidak diketahui' };
+  const n = sekarang || new Date();
+  const hari = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const selisih = Math.round((hari(n) - hari(d)) / 86400000);
+  if (selisih <= 0) return { kunci: 'hari-ini', label: 'Hari ini' };
+  if (selisih === 1) return { kunci: 'kemarin', label: 'Kemarin' };
+  if (selisih <= 7) return { kunci: 'pekan', label: '7 hari terakhir' };
+  return { kunci: 'lama', label: 'Lebih lama' };
+}
+/** rows harus sudah berurutan dari terbaru. Mengembalikan HTML: judul kelompok + butir (htmlButir(r) -> string). */
+function htmlDikelompokkan35(rows, ambilIso, htmlButir) {
+  let terakhir = '', h = '';
+  rows.forEach(function (r) {
+    const k = kelompokWaktu35(ambilIso(r));
+    if (k.kunci !== terakhir) { terakhir = k.kunci; h += '<p class="grup-waktu-35" data-kelompok="' + k.kunci + '">' + k.label + '</p>'; }
+    h += htmlButir(r);
+  });
+  return h;
+}
+
 /** "dd/MM/yyyy" -> Date, dipakai untuk mengurutkan aktivitas terbaru. */
 function parseTanggalDMYShell(str) {
   if (!str) return null;

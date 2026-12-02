@@ -1,0 +1,56 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Dipasok workflow W5: -PAPP_URL, -PVERSION_CODE, -PVERSION_NAME. Nilai bawaan hanya untuk pembangunan lokal.
+def appUrl = project.findProperty('APP_URL') ?: 'https://example.invalid/'
+def kodeVersi = (project.findProperty('VERSION_CODE') ?: '1').toInteger()
+def namaVersi = project.findProperty('VERSION_NAME') ?: '1.0'
+
+android {
+    namespace 'id.sppg.jeungjing'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'id.sppg.jeungjing'
+        minSdk 24
+        targetSdk 34
+        versionCode kodeVersi
+        versionName namaVersi
+        buildConfigField 'String', 'APP_URL', "\"${appUrl}\""
+        buildConfigField 'int', 'KODE_VERSI', "${kodeVersi}"
+    }
+
+    buildFeatures {
+        buildConfig true
+    }
+
+    signingConfigs {
+        release {
+            // Kunci dari GitHub Secrets (lihat workflow W5). Tanpa kunci, build release gagal dengan pesan jelas.
+            def jalur = System.getenv('KEYSTORE_PATH')
+            if (jalur) {
+                storeFile file(jalur)
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}

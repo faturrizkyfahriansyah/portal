@@ -23,7 +23,7 @@
       <p class="section-title">Tren Kehadiran (7 Hari Terakhir)</p>
       <div id="grafikTrenKehadiran" class="panel-block" style="display:flex;align-items:flex-end;gap:8px;height:140px;padding:14px;"></div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;">
+      <div class="grid-2-36" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:16px;">
         <div>
           <p class="section-title">SIRAGA — Status Stok</p>
           <div id="grafikStok" class="panel-block"></div>

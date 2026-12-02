@@ -16,7 +16,7 @@
   const gaya = document.createElement('style');
   gaya.textContent = '.dt-ik{background:linear-gradient(180deg,rgba(10,29,51,.55) 0%,rgba(10,29,51,.82) 100%),url(assets/ilustrasi-gedung-sppg-web.png) center 30%/cover no-repeat,#0A1D33;color:#fff;border-radius:16px;padding:16px 18px;margin:0 0 16px}.dt-ik h2{margin:0 0 4px;font-size:19px}.dt-ik .tg{font-size:14px;opacity:.92;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}'
     + '.dt-kb{border-radius:999px;padding:2px 12px;background:#fff;font-weight:700;font-size:13px;color:#1E8E5A}.dt-kb.libur{color:#C6403F}.dt-kb.operasional_khusus{color:#0A5C8C}.dt-kb.belum_diatur{color:#8A5A00}'
-    + '.dt-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.dt-kpi button{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:12px;padding:10px 12px;display:block}.dt-kpi button:focus-visible{outline:3px solid #9fd0ea}'
+    + '.dt-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.dt-kpi button{all:unset;box-sizing:border-box;cursor:pointer;background:rgba(8,24,44,.62);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:10px 12px;display:block}.dt-kpi button:focus-visible{outline:3px solid #9fd0ea}'
     + '.dt-kpi b{display:block;font-size:24px;line-height:1.15}.dt-kpi span{font-size:12.5px;opacity:.9}'
     + '.dt-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin:0 0 16px}.dt-grid>section{margin:0!important}'
     + '.dt-sub{font-size:12.5px;color:var(--color-text-muted,#667085);margin:2px 0 8px}.dt-svg{width:100%;height:auto;display:block}.dt-leg{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;margin:4px 0 0}.dt-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}'
@@ -69,7 +69,7 @@
   }
   function renderIkhtisar() {
     const el = $('dtIkhtisar'); if (!el) return;
-    const t = tren, d = t ? new Date(t.hariIni + 'T00:00:00') : new Date(), tgl = (t ? t.hari : '') + ', ' + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
+    const t = tren, d = t ? new Date(t.hariIni + 'T00:00:00') : new Date(), tgl = ((t && t.hari) ? t.hari + ', ' : '') + d.getDate() + ' ' + BULAN[d.getMonth()] + ' ' + d.getFullYear();
     const k = t && t.kalender, kp = t ? t.kpi : null;
     el.innerHTML = '<h2>' + sapa() + ', Pengelola</h2><div class="tg"><span>' + esc(tgl) + '</span>' + (k ? '<span class="dt-kb ' + esc(String(k.status).toLowerCase()) + '">' + esc(k.label) + '</span>' + (k.keterangan ? '<span>' + esc(k.keterangan) + '</span>' : '') : '') + '</div>'
       + '<div class="dt-kpi">'

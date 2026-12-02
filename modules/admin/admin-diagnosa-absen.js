@@ -1,6 +1,6 @@
 // SPPG JEUNGJING — SIPRES › Cek Absen & Hari Shift Malam (Admin, 25 Nov 2026).
 // Tab 1 "Cek relawan tidak bisa absen": cari relawan -> penyebab (jadwal belum dibuat / belum dibuka / sudah lewat / jam lama) -> uji-coba & terapkan perbaikan; audit seluruh relawan.
-// Tab 2 "Hari Kehadiran Shift Malam": aturan hari (Keamanan = hari masuk, divisi lain = hari pulang), uji-coba koreksi data lama, terapkan, aktifkan.
+// Tab 2 "Periksa masalah" (34c): HANYA MEMBACA. Nama dobel, hadir tanpa jam, libur tetapi ada scan, divisi belum diatur hari kehadirannya. Tombol koreksi data lama dan aktifkan aturan sudah dihapus.
 // Semua tombol yang mengubah data dimulai dari UJI-COBA (tidak menulis). Staff hanya bisa melihat; server menolak penerapan oleh Staff.
 (function () {
   const panel = document.getElementById('panelDiagnosaAbsen'); if (!panel) return;
@@ -23,7 +23,7 @@
   function stripGabung(aktif) {
     const ada = function (id) { const b = document.querySelector('.admin-tab-btn[data-panel="' + id + '"]'); return b && b.style.display !== 'none'; };
     const t = function (id, teks) { return ada(id) ? '<button type="button" class="btn-mini' + (aktif === id ? ' primary' : '') + '" data-ke="' + id + '" role="tab" aria-selected="' + (aktif === id) + '">' + teks + '</button>' : ''; };
-    return '<div role="tablist" class="tab-gabung" style="display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap">' + t('panelJadwalIndividu', 'Koreksi Presensi') + t('panelDiagnosaAbsen', 'Cek Absen &amp; Shift Malam') + '</div>';
+    return '<div role="tablist" class="tab-gabung" style="display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap">' + t('panelJadwalIndividu', 'Koreksi Presensi') + t('panelDiagnosaAbsen', 'Cek Absen &amp; Masalah') + '</div>';
   }
   // Menu "Koreksi & Cek Absen" tetap tersorot saat tab Cek Absen terbuka (tombol aslinya disembunyikan).
   (function () {
@@ -43,8 +43,8 @@
     });
   }
 
-  panel.innerHTML = stripGabung('panelDiagnosaAbsen') + '<div class="shell-page-head"><div><h2 class="shell-page-title">Cek Absen &amp; Hari Shift Malam</h2><p class="shell-page-sub">Cari tahu kenapa relawan tidak bisa absen, perbaiki jadwalnya, dan rapikan hari kehadiran shift malam.</p></div></div>'
-    + '<div role="tablist" style="display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap"><button type="button" class="btn-mini primary" data-tab="cek" role="tab">Cek relawan tidak bisa absen</button><button type="button" class="btn-mini" data-tab="malam" role="tab">Hari kehadiran shift malam</button></div>'
+  panel.innerHTML = stripGabung('panelDiagnosaAbsen') + '<div class="shell-page-head"><div><h2 class="shell-page-title">Cek Absen &amp; Periksa Masalah</h2><p class="shell-page-sub">Cari tahu kenapa relawan tidak bisa absen, perbaiki jadwalnya, dan periksa masalah data presensi.</p></div></div>'
+    + '<div role="tablist" style="display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap"><button type="button" class="btn-mini primary" data-tab="cek" role="tab">Cek relawan tidak bisa absen</button><button type="button" class="btn-mini" data-tab="malam" role="tab">Periksa masalah</button></div>'
     + '<div id="dgCek"></div><div id="dgMalam" style="display:none"></div>';
 
   pasangStrip();
@@ -142,43 +142,32 @@
     if ($('dgDivisi')) { if (divisiAtas()) $('dgDivisi').value = divisiAtas(); $('dgDivisi').addEventListener('change', function () { if ($('dgDivisiAtas')) $('dgDivisiAtas').value = $('dgDivisi').value; gambarTabel(); }); gambarTabel(); }
   }
 
-  /* ============ TAB 2: HARI SHIFT MALAM ============ */
+  /* ============ TAB 2: PERIKSA MASALAH (34c, HANYA MEMBACA) ============ */
+  // Tombol "Uji-coba/Terapkan koreksi data lama" dan "Aktifkan aturan" DIHAPUS (keputusan Admin 2 Des 2026): alat itu menulis ulang tanggal dan terbukti merusak.
+  // Hari kehadiran kini mengikuti aturan lama per shift; kebijakan pusat 25 Nov dimatikan lewat langkah Pemulihan 34a di editor Apps Script.
+  const JUDUL_JENIS = { KEMBAR: 'Nama muncul dua kali', HADIR_TANPA_JAM: 'Hadir tanpa jam masuk', LIBUR_ADA_SCAN: 'Libur giliran tetapi ada scan', IZIN_ADA_SCAN: 'Izin/sakit/cuti tetapi ada scan', SHIFT_BELUM_DIATUR: 'Divisi belum diatur hari kehadirannya', SHIFT_CAMPUR: 'Divisi memakai dua aturan hari kehadiran' };
   $('dgMalam').innerHTML = '<div id="dgMalamStatus"></div><div id="dgMalamRencana"></div>';
   async function muatMalam() {
-    const el = $('dgMalamStatus'); el.innerHTML = '<p>Memuat…</p>';
-    let s; try { s = await api('getStatusAturanHariHadirAdmin'); } catch (e) { el.innerHTML = '<p style="color:#b23a3a">' + esc(e.message) + '</p>'; return; }
-    const sisa = s.perluUbahTanggal + s.perluPindahScan;
+    const el = $('dgMalamStatus'), hasilEl = $('dgMalamRencana'); el.innerHTML = '<p>Memuat…</p>'; hasilEl.innerHTML = '';
+    let s = null; try { s = await api('getStatusAturanHariHadirAdmin'); } catch (e) { s = null; }
     el.innerHTML = '<div class="admin-stat-card" style="padding:12px 14px;text-align:left;margin:0 0 12px">'
-      + '<p style="margin:0 0 6px"><b>Aturan hari kehadiran:</b> kehadiran dihitung pada <b>hari pulang</b> (hari operasional). Pengecualian: divisi <b>' + esc((s.divisiHariMasuk || []).join(', ') || 'Security') + '</b> dihitung pada <b>hari masuk</b> (masuk malam, pulang pagi).</p>'
-      + '<table style="font-size:14px;border-collapse:collapse"><tr><td style="padding:3px 10px 3px 0;color:#55606f">Status aturan</td><td>' + badge(s.aktif ? 'AKTIF' : 'BELUM AKTIF', s.aktif ? 'ok' : 'kuning') + '</td></tr>'
-      + '<tr><td style="padding:3px 10px 3px 0;color:#55606f">Baris perlu digeser tanggalnya</td><td><b>' + s.perluUbahTanggal + '</b></td></tr>'
-      + '<tr><td style="padding:3px 10px 3px 0;color:#55606f">Scan perlu dipindah</td><td><b>' + s.perluPindahScan + '</b></td></tr>'
-      + '<tr><td style="padding:3px 10px 3px 0;color:#55606f">Perlu diperiksa manual</td><td><b>' + s.perluPeriksaManual + '</b></td></tr>'
-      + '<tr><td style="padding:3px 10px 3px 0;color:#55606f">Keamanan (tidak diubah)</td><td><b>' + s.keamananTidakDiubah + '</b></td></tr></table>'
-      + '<p style="font-size:12.5px;color:#55606f;margin:8px 0">Urutan aman: <b>1)</b> Uji-coba koreksi &rarr; <b>2)</b> Terapkan koreksi &rarr; <b>3)</b> Aktifkan aturan &rarr; <b>4)</b> Uji-coba lagi (harus 0 sisa).</p>'
-      + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn-mini primary" id="dgUjiMalam" data-staff-ok="1">Uji-coba koreksi data lama</button>'
-      + '<button type="button" class="btn-mini" id="dgTerapMalam"' + (staff() || !sisa ? ' disabled' : '') + '>Terapkan koreksi</button>'
-      + (s.aktif ? '<button type="button" class="btn-mini" id="dgAturMalam"' + (staff() ? ' disabled' : '') + '>Matikan aturan</button>' : '<button type="button" class="btn-mini" id="dgAturMalam"' + (staff() || sisa ? ' disabled' : '') + '>Aktifkan aturan</button>') + '</div>'
-      + (staff() ? '<p style="font-size:12.5px;color:#55606f;margin:6px 0 0">Staff hanya dapat melihat.</p>' : (sisa && !s.aktif ? '<p style="font-size:12.5px;color:#8a5a00;margin:6px 0 0">Aturan baru bisa diaktifkan setelah koreksi diterapkan (sisa 0).</p>' : '')) + '</div>';
-    $('dgUjiMalam').addEventListener('click', function () { koreksi(false, this); });
-    $('dgTerapMalam').addEventListener('click', function () { if (confirm('Terapkan koreksi hari kehadiran shift malam ke data lama? Setiap perubahan tercatat di audit dan bisa ditelusuri.')) koreksi(true, this); });
-    $('dgAturMalam').addEventListener('click', async function () {
-      const hidup = !s.aktif; if (!confirm(hidup ? 'Aktifkan aturan hari kehadiran? Roster berikutnya mengikuti aturan baru.' : 'Matikan aturan hari kehadiran? Perilaku kembali seperti sebelumnya.')) return;
-      this.disabled = true; try { await api('aturAturanHariHadirAdmin', { aktif: hidup }); info(hidup ? 'Aturan diaktifkan.' : 'Aturan dimatikan.'); muatMalam(); } catch (e) { lapor(e.message); this.disabled = false; }
-    });
+      + '<p style="margin:0 0 6px"><b>Hari kehadiran:</b> presensi dicatat pada <b>hari operasional</b>, walaupun kerja fisiknya dimulai malam sebelumnya. Aturannya diatur <b>per shift</b> di Jadwal &amp; Penugasan › Shift.</p>'
+      + (s ? '<p style="margin:0 0 6px">Kebijakan pusat 25 Nov: ' + badge(s.aktif ? 'MASIH MENYALA' : 'MATI', s.aktif ? 'kuning' : 'ok') + (s.aktif ? ' <span style="font-size:12.5px;color:#8a5a00">Sesuai keputusan, kebijakan ini dipensiunkan. Matikan lewat langkah Pemulihan 34a (editor Apps Script).</span>' : '') + '</p>' : '')
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><label style="font-size:13px">Periksa <select id="dgHari" style="font-size:16px;padding:6px 8px"><option value="7">7 hari terakhir</option><option value="14" selected>14 hari terakhir</option><option value="30">30 hari terakhir</option></select></label><button type="button" class="btn-mini primary" id="dgPeriksa" data-staff-ok="1">Periksa masalah</button></div>'
+      + '<p style="font-size:12.5px;color:#55606f;margin:6px 0 0">Hanya membaca. Tidak ada data yang diubah dari halaman ini. Perbaikan dilakukan satu per satu di Papan Kehadiran, dan setiap koreksi bisa dibatalkan.</p></div>';
+    $('dgPeriksa').addEventListener('click', function () { periksa(this); });
   }
-  async function koreksi(jalankan, tombol) {
-    const area = $('dgMalamRencana'); tombol.disabled = true; area.innerHTML = '<p>Memproses…</p>';
-    let r; try { r = await api('koreksiHariShiftMalamAdmin', { jalankan: !!jalankan }); } catch (e) { area.innerHTML = '<p style="color:#b23a3a">' + esc(e.message) + '</p>'; tombol.disabled = false; return; }
+  async function periksa(tombol) {
+    const area = $('dgMalamRencana'); tombol.disabled = true; area.innerHTML = '<p>Memeriksa…</p>';
+    let r; try { r = await api('periksaMasalahPresensiAdmin', { hari: Number($('dgHari').value) || 14 }); } catch (e) { area.innerHTML = '<p style="color:#b23a3a">' + esc(e.message) + '</p>'; tombol.disabled = false; return; }
     tombol.disabled = false;
-    const t = function (judul, arr, kolom, ambil) { return arr.length ? '<h4 style="margin:14px 0 6px">' + judul + ' (' + arr.length + ')</h4><div class="table-wrap"><table class="rmg-tabel"><thead><tr>' + kolom.map(function (k) { return '<th>' + k + '</th>'; }).join('') + '</tr></thead><tbody>' + arr.map(function (x) { return '<tr>' + ambil(x).map(function (c) { return '<td>' + esc(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>' : ''; };
-    area.innerHTML = '<p style="margin:0"><b>' + (r.jalankan ? 'Koreksi diterapkan.' : 'Hasil uji-coba (belum ada data yang diubah).') + '</b> ' + esc(r.catatan || '') + '</p>'
-      + (r.hasil ? '<p style="margin:4px 0">Scan dipindah: <b>' + r.hasil.dipindah + '</b> · tanggal digeser: <b>' + r.hasil.tanggalDiubah + '</b></p>' : '')
-      + t('Tanggal digeser ke hari pulang', r.ubahTanggal || [], ['Relawan', 'Divisi', 'Jadwal', 'Dari', 'Ke'], function (x) { return [x.nama, x.divisi, x.jadwal, x.dari, x.ke]; })
-      + t('Scan dipindah ke baris yang benar', r.pindahScan || [], ['Relawan', 'Divisi', 'Scan masuk', 'Dari baris', 'Ke baris'], function (x) { return [x.nama, x.divisi, x.scanMasuk, x.dariIdAbsensi, x.keIdAbsensi]; })
-      + t('Perlu diperiksa manual', r.periksaManual || [], ['Relawan', 'Alasan'], function (x) { return [x.nama, x.alasan]; })
-      + (!(r.ubahTanggal || []).length && !(r.pindahScan || []).length && !(r.periksaManual || []).length ? '<p style="color:#1a7a4c">Tidak ada data lama yang perlu dikoreksi.</p>' : '');
-    if (r.jalankan) { info('Koreksi diterapkan.'); OBJ.malamDimuat = true; muatMalam(); }
+    if (!r.jumlah) { area.innerHTML = '<div class="admin-stat-card" id="dgBersih" style="padding:12px 14px;text-align:left;color:#1a7a4c"><b>Tidak ada masalah.</b> ' + r.diperiksa + ' baris presensi diperiksa dalam ' + r.hari + ' hari terakhir.</div>'; return; }
+    area.innerHTML = '<p style="margin:0 0 8px"><b>' + r.jumlah + ' hal perlu diperiksa</b> dari ' + r.diperiksa + ' baris (' + r.hari + ' hari terakhir).' + (r.terpotong ? ' Hanya 200 pertama ditampilkan.' : '') + '</p>'
+      + Object.keys(r.perJenis).map(function (j) { return badge((JUDUL_JENIS[j] || j) + ': ' + r.perJenis[j], 'kuning'); }).join(' ')
+      + '<div id="dgDaftarMasalah" style="margin-top:10px">' + r.masalah.map(function (m) {
+        return '<div class="admin-stat-card" data-jenis="' + esc(m.jenis) + '" style="padding:10px 12px;text-align:left;margin:0 0 8px"><b>' + esc(m.judul) + '</b>' + (m.nama ? '<div style="font-size:13px">' + esc(m.nama) + (m.divisi ? ' · ' + esc(m.divisi) : '') + (m.tanggal ? ' · ' + esc(m.tanggal) : '') + '</div>' : '')
+          + '<div style="font-size:12.5px;color:#55606f;margin-top:3px">' + esc(m.penjelasan) + '</div><div style="font-size:12.5px;margin-top:3px"><b>Saran:</b> ' + esc(m.saran) + '</div></div>';
+      }).join('') + '</div>';
   }
 
   panel.querySelector('[data-tab="cek"]').classList.add('primary');
