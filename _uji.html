@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="styles/style.css"><link rel="stylesheet" href="styles/portal.css"><link rel="stylesheet" href="styles/admin.css"><link rel="stylesheet" href="styles/app-shell.css"><link rel="stylesheet" href="styles/rebrand.css">
+</head><body class="admin-body shell-pengelola"><div class="page-shell" style="padding:12px;">
+<button data-panel="panelSipanduBiaya" id="tbBiaya" type="button">biaya</button>
+<div class="admin-panel active" id="panelSipanduBiaya" style="display:block"><div id="sbiRoot"><div class="empty-state">Memuat…</div></div></div>
+<button data-panel="panelSipanduPagu" id="tbPagu" type="button">pagu</button>
+<div class="admin-panel active" id="panelSipanduPagu" style="display:block"><div id="spgRoot"><div class="empty-state">Memuat…</div></div></div>
+<div class="admin-panel active" id="panelMasterTarif" style="display:block"><div id="mtRoot"></div></div>
+</div>
+<script>
+window.__unduhan = [];
+window.Xlsx = { unduhTabel: function (n, o) { window.__unduhan.push({ nama: n, o: o }); } };
+window.ambilSesiAdmin = function () { return { token: 'admin' }; };
+window.apiPost = function (aksi, body) { return window.__api(aksi, JSON.stringify(body)).then(function (r) { var o = JSON.parse(r); if (o.error) throw new Error(o.error); return o.data; }); };
+window.confirm = function () { return true; };
+</script>
+<script src="modules/admin/admin-sipandu-biaya.js"></script>
+<script src="modules/admin/admin-sipandu-pagu.js"></script>
+<script src="modules/admin/admin-master-tarif.js"></script>
+</body></html>

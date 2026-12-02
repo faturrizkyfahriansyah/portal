@@ -11,6 +11,22 @@
   --hamil:#c2185b; --hamill:#fde7f0; --busui:#b45309; --busuil:#fff0dc; --balita:#1d4ed8; --balital:#e5edff;
 }
 *{box-sizing:border-box}
+.brand{position:sticky;top:0;z-index:12;background:linear-gradient(140deg,var(--g2) 0%,var(--g2) 100%);color:#fff;box-shadow:0 2px 12px rgba(10,29,51,.18)}
+.brand-in{max-width:720px;margin:0 auto;min-height:64px;padding:8px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand-mid{display:flex;align-items:center;gap:9px;min-width:0}
+.brand-mid img{width:34px;height:34px;border-radius:50%;background:#fff;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15;min-width:0}
+.brand-text strong{font-size:13.5px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.brand-text span{font-size:11.5px;color:rgba(255,255,255,.8);letter-spacing:.04em}
+.brand-right{display:flex;gap:8px;flex:none}
+.ib{position:relative;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0;font-weight:800;font-size:15px}
+.ib.av{background:var(--g)}
+.ib .svgi svg{width:20px;height:20px}
+.ib .dot{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:99px;background:var(--red);color:#fff;font-size:10.5px;font-weight:800;place-items:center;border:1.5px solid var(--g2);padding:0 3px;line-height:1}
+.ib:focus-visible{outline:3px solid #9fd0ea;outline-offset:2px}
+.brand-login .brand-in{justify-content:center}
+h2.tengah{text-align:center;margin:6px 0 14px;font-size:21px;color:var(--g2)}
+h2{color:var(--g2)}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 button,input{font:inherit;color:inherit}
@@ -89,8 +105,8 @@ header.top .in{position:relative}
 .keluar{position:absolute;right:0;top:0;z-index:2;background:none;border:0;color:#fff;font-size:15px;padding:8px 0 8px 12px;min-height:40px;cursor:pointer;text-decoration:underline}
 </style></head>
 <body><div id="app"></div><div id="toast" role="status"></div><div id="modal"></div>
-<script src="core/config.js?v=20260929a"></script>
-<script src="core/common.js?v=20261014a"></script>
-<script src="core/core-3b.js?v=20261124b"></script>
-<script src="modules/pendataan3b/pendataan-3b.js?v=20261125d"></script>
+<script src="core/config.js?v=20261202-4"></script>
+<script src="core/common.js?v=20261202-4"></script>
+<script src="core/core-3b.js?v=20261202-4"></script>
+<script src="modules/pendataan3b/pendataan-3b.js?v=20261202-4"></script>
 </body></html>

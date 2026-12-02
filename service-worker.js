@@ -17,7 +17,7 @@
 //   4. Versi cache baru otomatis membuang cache versi lama (lihat 'activate'),
 //      supaya update aplikasi tidak pernah "nyangkut" di versi basi.
 
-const CACHE_NAME = 'sppg-static-v2'; // NAIKKAN nomor ini kalau strategi cache di file ini diubah lagi nanti -- cache lama otomatis dibuang saat versi baru aktif.
+const CACHE_NAME = 'sppg-static-20261202-4'; // NAIKKAN nomor ini kalau strategi cache di file ini diubah lagi nanti -- cache lama otomatis dibuang saat versi baru aktif.
 
 /** True kalau request ini menuju backend API (Apps Script) atau layanan pihak ketiga -- JANGAN PERNAH disentuh cache. */
 function permintaanApiAtauPihakKetiga_(url) {
@@ -62,6 +62,9 @@ self.addEventListener('fetch', (event) => {
 
   // Cuma tangani asset dari origin situs ini sendiri (HTML/CSS/JS/gambar/font).
   if (url.origin !== self.location.origin) return;
+
+  // 33a: versi.json (pemeriksa pembaruan) SELALU langsung ke jaringan, tidak pernah di-cache oleh service worker.
+  if (/\/versi\.json$/i.test(url.pathname)) return;
 
   // Diperbaiki 23 Okt 2026 (dilaporkan Admin: tombol sudah diperbaiki &
   // dideploy berkali-kali, tapi browser TETAP menampilkan pesan versi

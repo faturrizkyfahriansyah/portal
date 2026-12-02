@@ -37,7 +37,7 @@ html[data-tema="gelap"] textarea {
 }
 
 /* ---- UKURAN TEKS BESAR -- scale global moderat, tidak ekstrem ---- */
-html[data-ukuran-teks="besar"] { font-size: 108%; }
+html[data-ukuran-teks="besar"] { font-size: 106%; }   /* 33: 108% terasa terlalu besar di HP */
 
 /* ---- KEPADATAN RINGKAS -- kurangi sedikit padding/jarak, tidak sampai rusak ---- */
 html[data-kepadatan="ringkas"] .panel-block,

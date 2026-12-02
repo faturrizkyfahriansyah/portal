@@ -8,17 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/style.css?v=20260903c">
+<link rel="stylesheet" href="styles/style.css?v=20261202-4">
 <!-- Diperbarui 23 Okt 2026 (Kartu Identitas Relawan) -- versi dinaikkan
      krn style .foto-profil kini TERINTEGRASI LANGSUNG ke portal.css
      (file kartu-identitas.css terpisah sempat dipakai sementara saat
      portal.css belum tersedia, sekarang sudah dihapus -- jangan
      tambahkan <link> ke file itu lagi kalau terlihat di versi lama). -->
-<link rel="stylesheet" href="styles/portal.css?v=20261023a">
-<link rel="stylesheet" href="styles/admin.css?v=20261105c">
-<link rel="stylesheet" href="styles/admin-dashboard.css?v=20261110a">
-<link rel="stylesheet" href="styles/app-shell.css?v=20261015b">
-<link rel="stylesheet" href="styles/rebrand.css?v=20260903c">
+<link rel="stylesheet" href="styles/portal.css?v=20261202-4">
+<link rel="stylesheet" href="styles/admin.css?v=20261202-4">
+<link rel="stylesheet" href="styles/admin-dashboard.css?v=20261202-4">
+<link rel="stylesheet" href="styles/app-shell.css?v=20261202-4">
+<link rel="stylesheet" href="styles/rebrand.css?v=20261202-4">
+<link rel="stylesheet" href="styles/tampilan33.css?v=20261202-4">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#12294d">
 <style>/* 4 Nov 2026: menu lama disembunyikan (bukan dihapus) -- Role ASN & Kepala SPPG (diganti jabatan di Pengelola SPPG), Periode Kerja dan Kalender per Periode (kendali kini di Kalender Operasional). */
@@ -133,6 +134,8 @@
            Relawan" di dalam Rekap Per Periode, sekarang halaman mandiri
            & standing (bukan per-periode lagi). -->
       <button type="button" class="shell-nav-link admin-tab-btn" data-panel="panelMasterTarif"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 9.5a2.5 2.5 0 0 1 2.5-2.5h1a2.5 2.5 0 0 1 0 5h-1a2.5 2.5 0 0 0 0 5h1a2.5 2.5 0 0 0 2.5-2.5"/></svg></span><span>Master Tarif</span></button>
+      <!-- 2 Des 2026 (34c): Papan Kehadiran (satu definisi status, tanpa nama dobel) -->
+      <button type="button" class="shell-nav-link admin-tab-btn" data-panel="panelPapanKehadiran"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14l2.5 2.5L16 11"/></svg></span><span>Papan Kehadiran</span></button>
       <button type="button" class="shell-nav-link admin-tab-btn" data-panel="panelMonitoringPresensi"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></span><span>Monitoring Presensi</span></button>
       <button type="button" class="shell-nav-link admin-tab-btn" data-panel="panelPengajuanKetidakhadiranAdmin"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h6"/><path d="M12 9v6"/><circle cx="12" cy="12" r="9"/></svg></span><span>Pengajuan Ketidakhadiran</span></button>
       <!-- Dipindah dari grup SIKOP ke sini + diganti nama (18 Okt 2026,
@@ -222,6 +225,8 @@
       <!-- 22 Nov 2026 (Tahap 2, R1): dipindah dari grup SIMSDM ke Pengaturan dan diberi nama "Hak Akses dan Role". Panel (panelManajemenHakAkses), fungsi, dan pemetaan modul akses TIDAK berubah.
            Catatan lama: SATU tabel Role + Petugas Stok sekaligus untuk semua relawan (16 Okt 2026). -->
       <button type="button" class="shell-nav-link admin-tab-btn" data-panel="panelManajemenHakAkses"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><span>Hak Akses dan Role</span></button>
+      <!-- 2 Des 2026 (34b): Sambungan Sistem + Tentang aplikasi (hanya membaca) -->
+      <button type="button" class="shell-nav-link admin-tab-btn" data-panel="panelSambungan"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></span><span>Sambungan Sistem</span></button>
     </nav>
     <button type="button" class="shell-nav-link shell-nav-link--danger" id="btnLogout" style="margin:0 10px 8px;width:calc(100% - 20px);"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span><span>Keluar</span></button>
     <button type="button" class="shell-sidebar-collapse-toggle" id="shellCollapseToggle"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg> Ciutkan Menu</button>
@@ -230,7 +235,7 @@
          yg sesungguhnya jalan di browser, tanpa menebak lagi apakah
          deploy sudah masuk atau belum. Diperbarui manual tiap kali
          admin.html diubah -- lihat juga console.log di bawah. -->
-    <div class="shell-sidebar-foot">SPPG JEUNGJING &middot; Portal Pengelola<br>Kp. Kecok, RT.004, Ds. Jeungjing, Kec. Cisoka, Kab. Tangerang - Banten, 15730<br><span style="opacity:0.6;">Versi build: 2026-11-28c</span></div>
+    <div class="shell-sidebar-foot">SPPG JEUNGJING &middot; Portal Pengelola<br>Kp. Kecok, RT.004, Ds. Jeungjing, Kec. Cisoka, Kab. Tangerang - Banten, 15730<br><span style="opacity:0.6;">Versi build: 2026-12-02b</span></div>
   </aside>
     <div class="shell-main">
   <header class="shell-topbar">
@@ -2270,6 +2275,24 @@
     </details>
   </div>
 
+  <!-- 2 Des 2026 (34c): Papan Kehadiran. Modul dimuat malas saat menu dibuka. -->
+  <div class="admin-panel" id="panelPapanKehadiran">
+    <div class="shell-page-head">
+      <div class="shell-page-head-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M8 14l2.5 2.5L16 11"/></svg></div>
+      <div><h1 style="font-size:18px;margin:0;color:var(--color-navy);">Papan Kehadiran</h1><p style="font-size:13px;margin:2px 0 0;color:var(--color-text-muted);">Siapa hadir, belum absen, atau alfa pada satu hari. Satu nama satu baris. Ketuk nama untuk mengoreksi.</p></div>
+    </div>
+    <div id="pkRoot"><div class="empty-state">Memuat...</div></div>
+  </div>
+
+  <!-- 2 Des 2026 (34b): Sambungan Sistem + Tentang aplikasi. Modul dimuat malas (lazy) saat menu dibuka; hanya MEMBACA. -->
+  <div class="admin-panel" id="panelSambungan">
+    <div class="shell-page-head">
+      <div class="shell-page-head-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg></div>
+      <div><h1 style="font-size:18px;margin:0;color:var(--color-navy);">Sambungan Sistem</h1><p style="font-size:13px;margin:2px 0 0;color:var(--color-text-muted);">Cek apakah Portal, SIPANDU, SIPENDOK, SIRAGA, dan 3B tersambung dan lengkap. Hanya membaca, tidak mengubah data.</p></div>
+    </div>
+    <div id="smbRoot"><div class="empty-state">Memuat...</div></div>
+  </div>
+
   <div class="admin-panel" id="panelPengaturan">
     <div><h1 style="font-size:18px;margin:0;color:var(--color-navy);">Pengaturan</h1><p style="font-size:13px;margin:2px 0 0;color:var(--color-text-muted);">Klik judul untuk membuka.</p></div>
 
@@ -2412,39 +2435,39 @@
 
 </div>
 
-<script src="core/config.js?v=20260903c"></script>
-<script src="core/common.js?v=20261014a"></script>
-<script src="core/wilayah.js?v=20261125a"></script>
-<script src="core/NavigasiTerpusat.js"></script>
-<script src="core/app-shell.js?v=20261124b"></script>
-<script src="core/core-3b.js?v=20261124b"></script>
-<script src="core/auth-admin.js?v=20260918a"></script>
-<script src="core/BacaSaja.js?v=20261126j"></script>
+<script src="core/config.js?v=20261202-4"></script>
+<script src="core/common.js?v=20261202-4"></script>
+<script src="core/wilayah.js?v=20261202-4"></script>
+<script src="core/NavigasiTerpusat.js?v=20261202-4"></script>
+<script src="core/app-shell.js?v=20261202-4"></script>
+<script src="core/core-3b.js?v=20261202-4"></script>
+<script src="core/auth-admin.js?v=20261202-4"></script>
+<script src="core/BacaSaja.js?v=20261202-4"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="core/ringkasan-pm.js?v=20261102a"></script>
-<script src="modules/admin/admin.js?v=20261126j"></script>
-<script src="modules/admin/admin-profil-saya.js?v=20261126i"></script>
+<script src="core/ringkasan-pm.js?v=20261202-4"></script>
+<script src="modules/admin/admin.js?v=20261202-4"></script>
+<script src="modules/admin/admin-profil-saya.js?v=20261202-4"></script>
 <!-- SIPRES QR: dimuat langsung agar panel Kartu QR selalu memiliki modul pengisi data. -->
-<script src="modules/admin/admin-kartu-qr.js?v=20261023a"></script>
-<script src="modules/admin/admin-sipres-monitoring.js?v=20260922a"></script>
+<script src="modules/admin/admin-kartu-qr.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipres-monitoring.js?v=20261202-4"></script>
 <script src="modules/admin/admin-migrasi-roster-v2.js"></script>
-<script src="core/xlsx-mini.js?v=20261104d"></script>
-<script src="modules/admin/admin-rekap-mingguan.js?v=20261105d"></script>
-<script src="modules/admin/admin-dashboard-perhatian.js?v=20261110a"></script>
-<script src="modules/admin/admin-dashboard-tren.js?v=20261126j"></script>
-<script src="modules/admin/admin-sipendok.js?v=20261126k"></script>
-<script src="modules/admin/admin-sipandu-master.js?v=20261125f"></script>
-<script src="modules/admin/admin-situs-publik.js?v=20261125f"></script>
-<script src="modules/admin/admin-sipandu-pm.js?v=20261104d"></script>
-<script src="modules/admin/admin-sipandu-impor.js?v=20261104a"></script>
-<script src="modules/admin/admin-sipandu-menu.js?v=20261104e"></script>
-<script src="modules/admin/admin-sipandu-pagu.js?v=20261117b"></script>
-<script src="modules/admin/admin-sipandu-biaya.js?v=20261118c"></script>
-<script src="modules/admin/admin-kalender-operasional.js?v=20261104c"></script>
-<script src="modules/admin/admin-akses-relawan.js?v=20261104a"></script>
-<script src="modules/admin/admin-jadwal-penugasan.js?v=20261104a"></script>
-<script src="modules/admin/admin-jadwal-baru.js?v=20261126j"></script>
-<script src="modules/admin/admin-kalender-pm.js?v=20261104c"></script>
+<script src="core/xlsx-mini.js?v=20261202-4"></script>
+<script src="modules/admin/admin-rekap-mingguan.js?v=20261202-4"></script>
+<script src="modules/admin/admin-dashboard-perhatian.js?v=20261202-4"></script>
+<script src="modules/admin/admin-dashboard-tren.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipendok.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipandu-master.js?v=20261202-4"></script>
+<script src="modules/admin/admin-situs-publik.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipandu-pm.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipandu-impor.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipandu-menu.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipandu-pagu.js?v=20261202-4"></script>
+<script src="modules/admin/admin-sipandu-biaya.js?v=20261202-4"></script>
+<script src="modules/admin/admin-kalender-operasional.js?v=20261202-4"></script>
+<script src="modules/admin/admin-akses-relawan.js?v=20261202-4"></script>
+<script src="modules/admin/admin-jadwal-penugasan.js?v=20261202-4"></script>
+<script src="modules/admin/admin-jadwal-baru.js?v=20261202-4"></script>
+<script src="modules/admin/admin-kalender-pm.js?v=20261202-4"></script>
 <!-- FASE 2: admin-stok.js, admin-shift.js, admin-role.js, admin-export.js,
      admin-import.js, admin-pengelola-sppg.js, admin-pengaturan.js, dan
      admin-website-publik.js SEKARANG dimuat lazy oleh admin.js sendiri
@@ -2455,5 +2478,8 @@
 <script src="modules/admin/admin-target-widget.js"></script>
 <script src="modules/admin/admin-sipandu-akses.js"></script>
 <script>document.addEventListener('DOMContentLoaded', function () { initShell({ storageKey: 'sppgSidebarCollapsedAdmin' }); });</script>
+<!-- 33 (2 Des 2026): Beranda pusat, 12 grup menu (menu lama disembunyikan, tidak dihapus), bilah bawah HP, Pusat Bantuan, Tentang aplikasi -->
+<script src="modules/admin/admin-beranda33.js?v=20261202-4"></script>
+<script src="modules/admin/admin-tindakan35.js?v=20261202-4"></script>
 </body>
 </html>

@@ -10,11 +10,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles/style.css?v=20260903c">
+<link rel="stylesheet" href="styles/style.css?v=20261202-4">
 <link rel="stylesheet" href="styles/preferensi-tampilan.css">
-<link rel="stylesheet" href="styles/portal.css?v=20261001g">
-<link rel="stylesheet" href="styles/app-shell.css?v=20260903c">
-<link rel="stylesheet" href="styles/rebrand.css?v=20260903c">
+<link rel="stylesheet" href="styles/portal.css?v=20261202-4">
+<link rel="stylesheet" href="styles/app-shell.css?v=20261202-4">
+<link rel="stylesheet" href="styles/rebrand.css?v=20261202-4">
 </head>
 <body>
 <div class="shell">
@@ -53,7 +53,7 @@
     <a href="stok-relawan.html" class="shell-nav-link"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></span><span>Stok &amp; Persediaan</span></a>
 
     <p class="shell-nav-group-title">SIKOP</p>
-    <a href="jadwal.html" class="shell-nav-link"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span>Jadwal &amp; Penugasan</span></a>
+    <a href="jadwal.html" class="shell-nav-link"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16"/><path d="M8 3v4"/><path d="M16 3v4"/></svg></span><span>Shift Saya</span></a>
 
     <p class="shell-nav-group-title">MONITORING</p>
     <a href="monitoring.html" class="shell-nav-link"><span class="icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-6 4 3 5-8"/></svg></span><span>Pengawasan Pengelola SPPG</span></a>
@@ -163,6 +163,13 @@
               <label class="settings-radio-pill"><input type="radio" name="kepadatan" value="nyaman" checked> Nyaman</label>
               <label class="settings-radio-pill"><input type="radio" name="kepadatan" value="ringkas"> Ringkas</label>
             </div>
+
+            <p style="margin:18px 0 8px;font-size:13.5px;font-weight:600;color:var(--color-navy);">Animasi dan Getar</p>
+            <div class="settings-radio-group" role="radiogroup">
+              <label class="settings-radio-pill"><input type="radio" name="gerak" value="normal" checked> Normal</label>
+              <label class="settings-radio-pill"><input type="radio" name="gerak" value="kurang"> Kurangi</label>
+            </div>
+            <p style="font-size:12px;color:var(--color-text-muted);margin:6px 0 0;line-height:1.5;">"Kurangi" mematikan gerakan halus dan getar saat mengetuk tombol.</p>
           </section>
 
           <p class="settings-section-title">Data Saya</p>
@@ -222,16 +229,16 @@
   </div>
 </div>
 
-<script src="core/config.js?v=20260903c"></script>
-<script src="core/common.js?v=20260903c"></script>
-<script src="core/auth-relawan.js?v=20260903c"></script>
+<script src="core/config.js?v=20261202-4"></script>
+<script src="core/common.js?v=20261202-4"></script>
+<script src="core/auth-relawan.js?v=20261202-4"></script>
 <script src="core/NavigasiTerpusat.js"></script>
-<script src="core/app-shell.js?v=20260903c"></script>
+<script src="core/app-shell.js?v=20261202-4"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.7.0/firebase-messaging-compat.js"></script>
 <script src="services/firebase/firebase-config.js"></script>
 <script src="modules/notifikasi-informasi/push-notif.js"></script>
-<script src="core/xlsx-mini.js?v=20261104d"></script>
-<script src="modules/pengaturan/pengaturan.js?v=20261110a"></script>
+<script src="core/xlsx-mini.js?v=20261202-4"></script>
+<script src="modules/pengaturan/pengaturan.js?v=20261202-4"></script>
 </body>
 </html>
